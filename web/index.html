@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Agent 工作回顾</title>
+    <link rel="stylesheet" href="app.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">AGENT WORKLOG</p>
+        <h1>工作回顾</h1>
+        <p>从本地记录中查看回复总结、日报与周报。</p>
+      </header>
+      <nav>
+        <button data-kind="reports" class="active">日报 / 周报</button>
+        <button data-kind="entries">回复记录</button>
+      </nav>
+      <p id="status">正在读取…</p>
+      <section id="items"></section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
+

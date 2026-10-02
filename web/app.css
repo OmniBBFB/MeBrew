@@ -1,0 +1,14 @@
+:root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background: #f0eee8; color: #20251f; }
+body { margin: 0; }
+main { width: min(900px, calc(100% - 32px)); margin: 64px auto; }
+header { border-left: 6px solid #d7643d; padding-left: 24px; }
+h1 { font-family: Georgia, serif; font-size: clamp(42px, 8vw, 76px); margin: 4px 0; font-weight: 500; }
+.eyebrow { color: #8b3d27; font-size: 12px; font-weight: 800; letter-spacing: .18em; }
+nav { display: flex; gap: 8px; margin: 40px 0 20px; }
+button { border: 1px solid #9b9a91; background: transparent; padding: 10px 16px; cursor: pointer; }
+button.active { color: white; background: #20251f; }
+article { background: #fbfaf6; border: 1px solid #d4d0c5; margin: 14px 0; padding: 20px; box-shadow: 4px 4px 0 #d4d0c5; }
+article h2 { font-size: 14px; color: #8b3d27; }
+pre { font: 14px/1.7 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+#status { color: #65675f; }
+
