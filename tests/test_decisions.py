@@ -9,8 +9,8 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from bbsd.report import render
-from bbsd.store import append, inspect, project, read_all
+from mebrew.report import render
+from mebrew.store import append, inspect, project, read_all
 from test_mebrew import entry
 
 
@@ -89,6 +89,8 @@ class DecisionTests(unittest.TestCase):
                         '--codex-home', str(codex), '--enable-default'], check=True, capture_output=True)
         self.assertTrue((codex / 'skills/mebrew/decision-recording.md').exists())
         runner = codex / 'skills/mebrew/scripts/run.py'
+        self.assertTrue((runner.parent / 'mebrew/store.py').exists())
+        self.assertFalse((runner.parent / 'bbsd').exists())
         env = dict(os.environ, MEBREW_HOME=str(self.root / 'store'))
         data = entry()
         data['decisions'] = [decision()]

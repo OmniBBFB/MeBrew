@@ -8,17 +8,17 @@
 
 需要 Python 3.10+，无需第三方依赖。在本仓库运行命令。
 
-有效交互默认通过 MeBrew skill 记录，不要求回复末尾固定 Recap。记录入口是 [mebrew skill](skills/mebrew/SKILL.md)，底层命令仍为 `python3 -m bbsd record --input <JSON文件> --cwd <交互所在目录>`；Python 后端名称、JSON schema 和 API 协议保持兼容。
+有效交互默认通过 MeBrew skill 记录，不要求回复末尾固定 Recap。记录入口是 [mebrew skill](skills/mebrew/SKILL.md)，底层命令为 `python3 -m mebrew record --input <JSON文件> --cwd <交互所在目录>`。Python 包、技能运行器和安装副本统一使用 `mebrew`；JSON schema 和 API 协议保持不变。
 
 安装或更新本地 Codex 技能：`python3 scripts/install-skills.py`。旧技能与配置会归档到 `~/.codex/skill-backups/`；安装器将 `bbsd`、`work-reports` 的旧技能目录和配置替换为 `mebrew`、`brew-reports`，保留其他技能（包括 `decision-log`）。新版携带独立运行代码，可从任意目录使用。`python3 scripts/install-skills.py --enable-default` 在用户级 AGENTS.md 启用默认记录；普通安装保留既有启用状态并更新默认指令中的名称。`$brew-reports` 仍按需生成报告。修改运行代码后需重新安装以更新技能中的副本。
 
 新用户的数据默认保存在 `~/.mebrew/`。已有 `~/.bbsd/` 且尚无 `~/.mebrew/` 时，继续使用原库，历史记录和配置无需搬移。`MEBREW_HOME` 可显式指定目录，并兼容旧的 `BBSD_HOME`（新变量优先）。以下配置与报告路径均相对于实际选用的库。格式、patch/link 与区域配置见 [record-format.md](skills/mebrew/record-format.md)。历史只追加；原文的反向链接在读取时计算，无需改写旧记录。LLM 判断议题关联，不分配稳定议题 ID。
 
 ```bash
-python3 -m bbsd search --query '区域'
-python3 -m bbsd inspect entries/2026-10-19/120000-000000.json
-python3 -m bbsd report --period daily --style report
-python3 -m bbsd report --period weekly --style journal --region 工作
+python3 -m mebrew search --query '区域'
+python3 -m mebrew inspect entries/2026-10-19/120000-000000.json
+python3 -m mebrew report --period daily --style report
+python3 -m mebrew report --period weekly --style journal --region 工作
 ```
 
 报告是记录的确定性函数，应用所有已知修正后按原记录日期筛选。默认输出标准输出，`--output <路径>` 保存派生报告；保存到实际用户库 `reports/` 下的 Markdown 可通过网页查看。旧 agent-reports 数据、脚本与配置已清理，不再提供旧归档入口。schema 1 数据即使重新出现也不参与新记录检索或报告。

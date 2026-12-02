@@ -9,8 +9,8 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from bbsd.store import append, classify, inspect, project, read_all
-from bbsd.report import render
+from mebrew.store import append, classify, inspect, project, read_all
+from mebrew.report import render
 from api.server import Handler
 
 
@@ -121,9 +121,9 @@ class StoreTests(unittest.TestCase):
 
     def test_cli_and_read_only_api(self):
         env = dict(os.environ, MEBREW_HOME=str(self.root))
-        result = subprocess.run([sys.executable, '-m', 'bbsd', 'record', '--cwd', str(self.work)], input=json.dumps(entry()), text=True, capture_output=True, env=env, check=True)
+        result = subprocess.run([sys.executable, '-m', 'mebrew', 'record', '--cwd', str(self.work)], input=json.dumps(entry()), text=True, capture_output=True, env=env, check=True)
         path = result.stdout.strip()
-        search = subprocess.run([sys.executable, '-m', 'bbsd', 'search', '--query', '目录', '--region', '工作'], text=True, capture_output=True, env=env, check=True)
+        search = subprocess.run([sys.executable, '-m', 'mebrew', 'search', '--query', '目录', '--region', '工作'], text=True, capture_output=True, env=env, check=True)
         self.assertEqual(json.loads(search.stdout)[0]['path'], path)
         handler = object.__new__(Handler)
         handler.path = '/api/entries'
@@ -135,7 +135,7 @@ class StoreTests(unittest.TestCase):
         self.assertEqual(responses[0][1]['items'][0]['effective']['path'], path)
         self.assertFalse(hasattr(Handler, 'do_POST'))
         self.assertFalse(hasattr(Handler, 'do_DELETE'))
-        report = subprocess.run([sys.executable, '-m', 'bbsd', 'report', '--date', date.fromisoformat(read_all(self.root)[0]['timestamp'][:10]).isoformat()], text=True, capture_output=True, env=env, check=True)
+        report = subprocess.run([sys.executable, '-m', 'mebrew', 'report', '--date', date.fromisoformat(read_all(self.root)[0]['timestamp'][:10]).isoformat()], text=True, capture_output=True, env=env, check=True)
         self.assertIn(path, report.stdout)
 
     def test_reports_api_uses_user_store_and_legacy_is_removed(self):

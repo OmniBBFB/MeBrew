@@ -40,7 +40,7 @@ def main():
         stage = Path(temporary)
         for name in names:
             shutil.copytree(repo / 'skills' / name, stage / name, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
-        shutil.copytree(repo / 'bbsd', stage / 'mebrew' / 'scripts' / 'bbsd', ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+        shutil.copytree(repo / 'mebrew', stage / 'mebrew' / 'scripts' / 'mebrew', ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
         archive = dest / 'skill-backups' / f"mebrew-{datetime.now().strftime('%Y%m%d-%H%M%S-%f')}"
         archive.mkdir(parents=True)
         if config.exists():

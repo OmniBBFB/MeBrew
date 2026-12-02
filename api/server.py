@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from bbsd.store import home, inspect, project, read_all
+from mebrew.store import home, inspect, project, read_all
 
 
 def markdown_files(folder: str) -> list[dict[str, str]]:

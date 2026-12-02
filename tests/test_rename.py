@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from bbsd.store import home
+from mebrew.store import home
 
 
 class RenameTests(unittest.TestCase):
@@ -20,7 +20,7 @@ class RenameTests(unittest.TestCase):
                 text = str(path)
                 return root / text[2:] if text.startswith('~/') else path
 
-            with patch.dict(os.environ, {}, clear=True), patch('bbsd.store.Path.expanduser', autospec=True, side_effect=expand):
+            with patch.dict(os.environ, {}, clear=True), patch('mebrew.store.Path.expanduser', autospec=True, side_effect=expand):
                 self.assertEqual(home(), root / '.mebrew')
                 (root / '.bbsd').mkdir()
                 self.assertEqual(home(), root / '.bbsd')
@@ -68,6 +68,8 @@ class RenameTests(unittest.TestCase):
             self.assertEqual(repeated, config)
             self.assertEqual((dest / 'AGENTS.md').read_text().count('<!-- MEBREW_START -->'), 1)
             runner = dest / 'skills/mebrew/scripts/run.py'
+            self.assertTrue((runner.parent / 'mebrew/__main__.py').exists())
+            self.assertFalse((runner.parent / 'bbsd').exists())
             env = dict(os.environ, MEBREW_HOME=str(dest / 'isolated-store'))
             report = subprocess.run([sys.executable, str(runner), 'report', '--date', '2026-12-02'],
                                     cwd=temporary, env=env, capture_output=True, text=True, check=True)
