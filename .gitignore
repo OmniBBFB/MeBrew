@@ -12,8 +12,6 @@ htmlcov/
 
 # Local interaction records and generated reports
 /entries/
-/.agent-reports/entries/
-/.agent-reports/reports/
 
 # Local agent settings and credentials
 /.agents/

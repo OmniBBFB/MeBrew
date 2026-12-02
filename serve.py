@@ -26,7 +26,7 @@ def main() -> int:
     args = parser.parse_args()
     web = Path(__file__).resolve().parent / "web"
     with ThreadingHTTPServer((args.host, args.port), partial(Handler, directory=str(web))) as server:
-        print(f"Work reports: http://{args.host}:{server.server_port}", flush=True)
+        print(f"Brew reports: http://{args.host}:{server.server_port}", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:
